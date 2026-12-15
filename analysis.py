@@ -44,12 +44,37 @@ def extract(batch, llm, warnings):
         p['skills'] = sorted(skills.values())
 
 
-def aggregate(state, model):
-    posts = [dict(x) for x in state['posts']]
-    warnings = state['warnings'].copy()
-    for start in range(0, len(posts), 20):
-        extract(posts[start:start + 20], model, warnings)
+BATCH_SIZE = 20
+
+
+def split_batches(state):
+    posts = state["posts"]
+    return [
+        {"offset": i, "posts": posts[i:i+BATCH_SIZE]}
+        for i in range(0, len(posts), BATCH_SIZE)
+    ]
+
+
+def analyse_batch(task, model):
+    rows = [dict(x) for x in task["posts"]]
+    warnings = []
+    extract(rows, model, warnings)
+    return {"chunks": [dict(offset=task["offset"], rows=rows, warnings=warnings)]}
+
+
+def merge_batches(state):
+    # Parallel workers finish in arbitrary order. Stable order also fixes skill ties.
+    chunks = sorted(state.get("chunks", []), key=lambda c: c["offset"])
+    posts = [row for chunk in chunks for row in chunk["rows"]]
+    if [r.get("id") for r in posts] != [r.get("id") for r in state["posts"]]:
+        raise ValueError("Batch alignment lost")
+    warnings = state["warnings"] + [w for chunk in chunks for w in chunk["warnings"]]
     return dict(posts=posts, warnings=list(dict.fromkeys(warnings)))
+
+
+def aggregate(state, model):
+    chunks = [analyse_batch(task, model)["chunks"][0] for task in split_batches(state)]
+    return merge_batches({**state, "chunks": chunks})
 
 
 def report(s):

@@ -3,13 +3,14 @@ import os
 
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, START, END
-from langgraph.types import interrupt
+from langgraph.types import interrupt, Send
 from langgraph.checkpoint.memory import InMemorySaver
 from langchain_openai import ChatOpenAI
 
 from models import State
 from nodes import assess, clarify, approve, plan_search, fetch
-from analysis import aggregate, report
+from analysis import split_batches, analyse_batch, merge_batches, report
+from preferences import preferences
 
 load_dotenv()
 
@@ -44,6 +45,11 @@ def route_results(state):
     return "analyse" if enough or exhausted else "fetch"
 
 
+def distribute(state):
+    tasks = split_batches(state)
+    return [Send("extract_batch", task) for task in tasks] if tasks else "merge"
+
+
 def build(model=None):
     graph = StateGraph(State)
     graph.add_node("assess", lambda s: assess(s, model))
@@ -54,7 +60,9 @@ def build(model=None):
     graph.add_node("draft_plan", lambda s: plan_search(s, model))
     graph.add_node("approve", review_plan)
     graph.add_node("fetch", lambda s: fetch(s, model))
-    graph.add_node("analyse", lambda s: aggregate(s, model))
+    graph.add_node("analyse", lambda s: {})
+    graph.add_node("extract_batch", lambda task: analyse_batch(task, model))
+    graph.add_node("merge", merge_batches)
     graph.add_node("write", lambda s: dict(brief=report(s)))
 
     graph.add_edge(START, "assess")
@@ -67,6 +75,8 @@ def build(model=None):
     )
     graph.add_edge("approve", "fetch")
     graph.add_conditional_edges("fetch", route_results, ["analyse", "fetch"])
-    graph.add_edge("analyse", "write")
+    graph.add_conditional_edges("analyse", distribute, ["extract_batch", "merge"])
+    graph.add_edge("extract_batch", "merge")
+    graph.add_edge("merge", "write")
     graph.add_edge("write", END)
-    return graph.compile(checkpointer=InMemorySaver())
+    return graph.compile(checkpointer=InMemorySaver(), store=preferences.store)

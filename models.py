@@ -1,4 +1,5 @@
-from typing import Literal, TypedDict
+from typing import Literal, TypedDict, Annotated
+from operator import add
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
@@ -102,6 +103,7 @@ class Brief(BaseModel):
 
 
 class State(TypedDict, total=False):
+    chunks: Annotated[list[dict], add]
     replay: bool
     request: dict
     original: dict

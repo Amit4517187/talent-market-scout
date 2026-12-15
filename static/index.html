@@ -10,6 +10,8 @@
 <label for="role">Job title</label><input id="role" maxlength="100" value="Software Engineer">
 <label for="place">Location</label><input id="place" maxlength="100" value="New York City">
 <div class="split"><div style="flex:2"><label for="mode">Workplace</label><select id="mode"><option>Any</option><option>Remote</option><option>Hybrid</option><option value="OnSite">On-site</option></select></div><div style="flex:1.3"><label for="currency">Currency</label><input id="currency" value="USD" required pattern="[A-Z]{3}" maxlength="3"></div></div>
+<label><input type="checkbox" id="remember"> Remember currency on this browser</label>
+<small id="saved" role="status"></small>
 <details><summary>More options</summary><label for="level">Seniority in title</label><input id="level" maxlength="40" placeholder="e.g. Senior"><label><input type="checkbox" id="review"> Review plan before searching</label></details>
 <label for="source">Data source</label><select id="source"><option value="yes">Snapshot · 15 Dec 2026</option><option value="no">Live · Ashby boards</option></select>
 <button class="primary" id="run">Generate brief　→</button></form><p role="alert" id="error"></p>
@@ -20,7 +22,7 @@
 <script>
 const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let data,tab=0;
-function example(t,l){$('role').value=t;$('place').value=l;$('level').value='';$('mode').value='Any';$('currency').value='USD';$('role').focus()}
+function example(t,l){$('role').value=t;$('place').value=l;$('level').value='';$('mode').value='Any';$('role').focus()}
 function updateNote(){$('note').textContent=$('source').value=='yes'?'Replay captured listings from OpenAI, Ramp and ElevenLabs. Uses dictionary skills.':'Search configured boards. Coverage is limited to primary locations.'}
 $('source').onchange=updateNote;
 async function send(path,body){
@@ -57,5 +59,18 @@ function render(){
  '<article><h2>Clarification & review</h2>'+(n.clarifications.map(v=>'<p>'+esc(v.question)+'</p><b>'+esc(typeof v.answer==='string'?v.answer:JSON.stringify(v.answer))+'</b>').join('')||'No questions asked.')+'</article><article><h2>Search history</h2>'+n.attempts.map(t=>'<p>'+esc(t.titles.join(' / '))+' · '+t.days+' days · '+t.cumulative+' unique · '+t.selection+'</p>').join('')+esc(n.attempts[0].boards.join(', '))+'</article><article><h2>Assumptions and limitations</h2>'+warnings+n.assumptions.slice(0,3).map(x=>'<p>'+esc(x)+'</p>').join('')+'</article>'
  ][tab]
 }
-fetch('/status').then(r=>r.json()).then(s=>{$('status').textContent=s.model?'● Model configured':s.graph?'● LangGraph · Rules mode':'● Offline replay';$('source').options[1].disabled=!s.graph;updateNote();$('intake').requestSubmit()})
+async function savePreference(){
+ const currency=$('remember').checked?$('currency').value:null;
+ if(currency!==null&&!/^[A-Z]{3}$/.test(currency))return;
+ try{
+  const resp=await fetch('/preferences',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({currency})});
+  if(!resp.ok)throw Error();
+  $('saved').textContent=currency?'Saved '+currency+' for future searches.':'Preference cleared.';
+ }catch{$('saved').textContent='Could not update preference.'}
+}
+$('remember').onchange=savePreference;
+$('currency').onchange=()=>{if($('remember').checked)savePreference()};
+Promise.all([fetch('/status').then(r=>r.json()),fetch('/preferences').then(r=>r.json()).catch(()=>({}))]).then(([s,pref])=>{
+ if(pref.currency){$('currency').value=pref.currency;$('remember').checked=true}
+ $('status').textContent=s.model?'● Model configured':s.graph?'● LangGraph · Rules mode':'● Offline replay';$('source').options[1].disabled=!s.graph;updateNote();$('intake').requestSubmit()})
 </script></html>
