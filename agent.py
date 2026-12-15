@@ -16,6 +16,15 @@ load_dotenv()
 
 
 def configured_model():
+    groq_key = os.getenv("GROQ_API_KEY")
+    if groq_key:
+        return ChatOpenAI(
+            api_key=groq_key,
+            base_url="https://api.groq.com/openai/v1",
+            model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+            use_responses_api=False,
+            temperature=0, timeout=30, max_retries=1,
+        )
     nvidia_key = os.getenv("NVIDIA_API_KEY")
     if nvidia_key:
         return ChatOpenAI(

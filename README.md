@@ -19,12 +19,12 @@ On Windows PowerShell activate with `.venv\Scripts\Activate.ps1` and use `Copy-I
 | Mode | How to run | What happens |
 |---|---|---|
 | Snapshot | Default on open | Replays 1,182 listed jobs captured on 15 Dec 2026. No model or network calls. |
-| Live with model | Set `NVIDIA_API_KEY` or `OPENAI_API_KEY` in `.env`, restart and choose Live | Uses LangGraph, model tool calls and structured skill extraction. Model charges may apply. |
+| Live with model | Set `GROQ_API_KEY`, `NVIDIA_API_KEY` or `OPENAI_API_KEY` in `.env`, restart and choose Live | Uses LangGraph, model tool calls and structured skill extraction. Model charges may apply. |
 | Jobs API check | Run `python verify_live.py --jobs-only` | Uses the graph and real job listings with rules-based analysis. |
 
 The full installation runs the graph even for snapshots. If graph dependencies are missing, a replay-only generator runs the same node functions. The status indicator identifies this fallback. It requires FastAPI, Uvicorn, Pydantic 2 and HTTPX. It cannot exercise LangGraph or model calls. A configured key alone does not prove a successful model call. Check JSON run_notes.attempts for selection=model and read warnings for fallbacks.
 
-Scout uses NVIDIA NIM when `NVIDIA_API_KEY` is set. Set `NVIDIA_MODEL` to override the default Nemotron model with one that supports tool calls and JSON-schema output. With only an OpenAI key, Scout defaults to `gpt-4.1-mini`.
+Scout uses Groq when `GROQ_API_KEY` is set and defaults to `openai/gpt-oss-20b`. Use `GROQ_MODEL` to override it. Otherwise, Scout uses NVIDIA NIM when `NVIDIA_API_KEY` is set. Set `NVIDIA_MODEL` to override the default Nemotron model with one that supports tool calls and JSON-schema output. With only an OpenAI key, Scout defaults to `gpt-4.1-mini`.
 
 For a quick demo, choose **Engineer · New York City**, open More options, enable review, and generate. Answer **Software Engineer**. Approve the plan. Inspect Sources and Run notes, then download both formats. For a sparse case try **Product Manager · San Francisco**. The UI has separate role and location fields. Enter a state as “all Texas” or select a city. “Worldwide” removes the location filter.
 

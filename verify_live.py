@@ -49,7 +49,7 @@ def main():
     args = parser.parse_args()
     model = None if args.jobs_only else configured_model()
     if not model and not args.jobs_only:
-        raise SystemExit('Configure NVIDIA_API_KEY or OPENAI_API_KEY privately in .env before running the model check.')
+        raise SystemExit('Configure GROQ_API_KEY, NVIDIA_API_KEY, or OPENAI_API_KEY privately in .env before running the model check.')
     graph = build(model)
     path = Path('runs/jobs-only' if args.jobs_only else 'runs/live-check')
     clear = run(graph, Request(role='Product Manager', location='San Francisco'), model, [], path / 'clear')
