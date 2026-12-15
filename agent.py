@@ -16,6 +16,15 @@ load_dotenv()
 
 
 def configured_model():
+    nvidia_key = os.getenv("NVIDIA_API_KEY")
+    if nvidia_key:
+        return ChatOpenAI(
+            api_key=nvidia_key,
+            base_url="https://integrate.api.nvidia.com/v1",
+            model=os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
+            use_responses_api=False,
+            temperature=0, timeout=30, max_retries=1,
+        )
     if os.getenv("OPENAI_API_KEY"):
         return ChatOpenAI(
             model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),

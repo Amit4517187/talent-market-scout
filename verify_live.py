@@ -1,4 +1,4 @@
-"""Exercise two real jobs API runs. OpenAI is required unless --jobs-only is selected."""
+"""Exercise two real jobs API runs. A configured model is required unless --jobs-only is selected."""
 import argparse
 import json
 from pathlib import Path
@@ -49,7 +49,7 @@ def main():
     args = parser.parse_args()
     model = None if args.jobs_only else configured_model()
     if not model and not args.jobs_only:
-        raise SystemExit('Configure OPENAI_API_KEY privately in .env before running the model check.')
+        raise SystemExit('Configure NVIDIA_API_KEY or OPENAI_API_KEY privately in .env before running the model check.')
     graph = build(model)
     path = Path('runs/jobs-only' if args.jobs_only else 'runs/live-check')
     clear = run(graph, Request(role='Product Manager', location='San Francisco'), model, [], path / 'clear')

@@ -149,7 +149,7 @@ def start(request: Request, replay: bool = False):
     if not build and (not replay):
         raise HTTPException(503, 'Install graph dependencies or use replay.')
     if not replay and model is None:
-        raise HTTPException(503, 'Configure OPENAI_API_KEY or select snapshot replay.')
+        raise HTTPException(503, 'Configure NVIDIA_API_KEY or OPENAI_API_KEY or select snapshot replay.')
     token = uuid4().hex
     llm = None if replay else model
     state = intake(request, llm, replay)
