@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scout · Talent market research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#192338;font:14px/1.55 system-ui,sans-serif}header,main,.flex,.tabs,.split{display:flex;align-items:center;gap:14px}header{height:72px;padding:0 5%;background:white;border-bottom:1px solid #e4e7ee}strong.logo{font-size:23px;letter-spacing:-1px}header span{padding-left:14px;border-left:1px solid #ddd}header small{margin-left:auto}main{align-items:flex-start;margin:36px auto;width:91%;max-width:1320px;gap:32px}aside{width:303px;flex:none}section{flex:1;min-width:0}article,aside,.metrics{background:white;padding:23px;border:1px solid #e1e5ec;border-radius:15px;box-shadow:0 2px 3px #21366004}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,2.5vw,37px);line-height:1.22;letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.6px}h3{font-size:15px;letter-spacing:-.25px}p,small,header span,summary{color:#56637a}small{font-size:12px}label{display:block;font-size:13px;font-weight:550;margin:15px 0 6px}button,select,input{font:inherit;color:inherit;border:1px solid #d9dee7;background:white;border-radius:8px;padding:10px;width:100%;min-width:0}button,summary,select{cursor:pointer}button{font-weight:600;width:auto;font-size:13px;padding:9px 14px}button:hover{background:#eff1fa}button:disabled{opacity:.5}input[type=checkbox]{width:auto;accent-color:#5144ce}.primary{background:#5748d7;color:white;width:100%;border:0;padding:13px;margin:14px 0}.primary:hover{background:#4535bb}summary{margin-top:14px;font-size:13px}.eyebrow{color:#5c4cce;text-transform:uppercase;font-weight:700;letter-spacing:1.7px;font-size:11px;margin-bottom:12px}.flex{justify-content:space-between;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;margin:22px 0}.metrics div{padding:0 22px}.metrics div+div{border-left:1px solid #e7e9ef}.number{display:block;letter-spacing:-1px;font-size:27px;margin:4px 0}.tabs{border-bottom:1px solid #dce1ec;margin:16px 0 20px;gap:24px}.tabs button{padding:10px 0;border:0;background:none;color:#677288;border-radius:0;border-bottom:2px solid transparent}.tabs .active{border-color:#5946d3;color:#5946d3}.split{align-items:stretch;gap:16px}.split article{flex:1}article{margin-bottom:15px;overflow-wrap:anywhere}.track{height:7px;border-radius:10px;background:#f0effa;margin:6px 0 16px}.track div{height:100%;background:#7664e8;border-radius:10px}.pill{display:inline-block;border-radius:6px;font-size:12px;font-weight:600;background:#eeeafd;color:#5945ca;padding:3px 8px;margin:0 4px 6px 0}.outlook{background:#203455;color:white}.outlook p,.outlook small{color:#d3deed}.outlook h2{font-size:26px}a{color:#5043bc}hr{border:0;border-top:1px solid #e5e9ee;margin:18px 0}#error{color:#ad3728}.example{color:#5748d7;border:0;background:none;padding:4px 0;text-align:left}#pause{border-color:#b5acf2}#status{color:#41675c}details>p{margin-top:10px}button:focus-visible,input:focus,select:focus{outline:2px solid #8371fd}
+@media(max-width:880px){main,.split{display:block}aside{width:100%;margin-bottom:24px}header span{display:none}.metrics div{padding:0 9px}.number{font-size:18px}.tabs{gap:15px}.metrics small{font-size:11px}main{margin-top:16px}}
+</style>
+<header><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#5748d7"/><circle cx="18" cy="18" r="11" fill="none" stroke="#bcb4ff" stroke-width="1.5"/><path fill="white" d="M26 9 20 20 10 27 16 15Z"/></svg><strong class="logo">Scout</strong><span>Talent market research</span><small id="status"></small></header>
+<main><aside><h2>Hiring request</h2><form id="intake">
+<label for="role">Job title</label><input id="role" maxlength="100" value="Software Engineer">
+<label for="place">Location</label><input id="place" maxlength="100" value="New York City">
+<div class="split"><div style="flex:2"><label for="mode">Workplace</label><select id="mode"><option>Any</option><option>Remote</option><option>Hybrid</option><option value="OnSite">On-site</option></select></div><div style="flex:1.3"><label for="currency">Currency</label><input id="currency" value="USD" required pattern="[A-Z]{3}" maxlength="3"></div></div>
+<details><summary>More options</summary><label for="level">Seniority in title</label><input id="level" maxlength="40" placeholder="e.g. Senior"><label><input type="checkbox" id="review"> Review plan before searching</label></details>
+<label for="source">Data source</label><select id="source"><option value="yes">Snapshot · 15 Dec 2026</option><option value="no">Live · Ashby boards</option></select>
+<button class="primary" id="run">Generate brief　→</button></form><p role="alert" id="error"></p>
+<small id="note"></small><hr><h3>Try a request</h3>
+<button class="example" onclick="example('Product Manager','San Francisco')">Product Manager · San Francisco</button><br>
+<button class="example" onclick="example('Engineer','New York City')">Engineer · New York City</button></aside>
+<section id="view" aria-live="polite"></section></main>
+<script>
+const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let data,tab=0;
+function example(t,l){$('role').value=t;$('place').value=l;$('level').value='';$('mode').value='Any';$('currency').value='USD';$('role').focus()}
+function updateNote(){$('note').textContent=$('source').value=='yes'?'Replay captured listings from OpenAI, Ramp and ElevenLabs. Uses dictionary skills.':'Search configured boards. Coverage is limited to primary locations.'}
+$('source').onchange=updateNote;
+async function send(path,body){
+ $('run').disabled=true;$('error').textContent='';let old=$('view').innerHTML;
+ $('view').innerHTML='<article>Reviewing request and checking available evidence…</article>';
+ try{
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw Error(r.status===422?'Check your inputs and try again.':'Search interrupted. Please start again or use the snapshot.');
+ data=await r.json();tab=0;
+ if(data.brief)render();else if(data.stopped)$('view').innerHTML='<article>'+esc(data.stopped)+'</article>';else pause();
+ }catch(e){$('error').textContent=e.message;$('view').innerHTML=old;if(data?.kind)pause()}
+ finally{$('run').disabled=false}
+}
+$('intake').onsubmit=e=>{e.preventDefault();send('/start?replay='+($('source').value==='yes'),{role:$('role').value,location:$('place').value,currency:$('currency').value,seniority:$('level').value,mode:$('mode').value,approve:$('review').checked})};
+function pause(){
+ let q=data.kind==='clarify',p=data.plan;
+ $('view').innerHTML='<article id="pause"><div class="eyebrow">Search paused</div><h2>'+(q?'A little more detail':'Review search plan')+'</h2><form id="reply">'+(q?Object.entries(data.questions).map(([k,v])=>'<label>'+esc(v)+'</label><input required maxlength="100" name="'+k+'">').join(''):'<p>'+esc(p.location)+'</p><label>Titles, separated by |</label><input name="titles" required value="'+esc(p.titles.join(' | '))+'"><label>Initial days</label><input type="number" min="1" max="365" required name="days" value="'+p.days+'"><label>Target listings</label><input type="number" min="1" max="500" required name="target" value="'+p.target+'">')+'<button class="primary">Continue search →</button></form></article>';
+ $('reply').onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(e.target));if(!q){a.titles=a.titles.split('|');a.days=+a.days;a.target=+a.target}send('/resume/'+data.thread,a)}
+}
+function download(ext){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ext==='md'?data.markdown:JSON.stringify(data.brief,null,2)],{type:'text/plain'}));a.download='market-brief.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function render(){
+ let b=data.brief,m=b.metrics,n=b.run_notes,r=n.request,o=b.hiring_outlook,a=b.recommendations;
+ let items=v=>v.map(t=>'<span class="pill">'+esc(t)+'</span>').join('');
+ let stats=[['Matching postings',m.total,m.last_30_days+' in the last 30 days'],['Median annual base',m.annual_median?Math.round(m.annual_median).toLocaleString('en-US'):'—',m.currency+' · '+m.comparable+' comparable'],['Pay disclosed',m.disclosure_pct==null?'—':m.disclosure_pct+'%',m.disclosed+' of '+m.total+' listings']];
+ $('view').innerHTML='<div class="flex"><div class="eyebrow">Market brief　/　'+esc(n.as_of)+'</div><div><button onclick="download(\'md\')">↓ Markdown</button> <button onclick="download(\'json\')">↓ JSON</button></div></div><h1>'+esc(r.role)+'</h1><p>'+esc(r.location)+'　·　'+Object.keys(m.employers).length+' employers　·　'+n.attempts.length+' search passes</p><div class="metrics">'+stats.map(([label,v,sub])=>'<div><small>'+label+'</small><b class="number">'+v+'</b><small>'+sub+'</small></div>').join('')+'</div><div class="tabs">'+['Overview','Insights','Sources ('+m.total+')','Run notes'].map((t,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';render()">'+t+'</button>').join('')+'</div><div id="body"></div>';
+ let bars=Object.entries(m.skills).slice(0,5).map(([k,v])=>'<div class="flex">'+esc(k)+'<b>'+v+'</b></div><div class="track"><div style="width:'+v/m.total*100+'%"></div></div>').join('');
+ let warnings=n.warnings.concat(n.assumptions.slice(3)).map(x=>'<p>'+esc(x)+'</p>').join('');
+ $('body').innerHTML=[
+ '<div class="split"><article><h2>Most cited skills</h2><p>Unique postings per skill</p>'+ (bars||'No verified mentions.')+'</article><article class="outlook"><small>HIRING OUTLOOK</small><h2>'+o.rating+'</h2><p>'+esc(o.reason)+'</p><hr><small>SUGGESTED BASE BAND</small><h2 style="font-size:20px">'+esc(a.salary_band)+'</h2><p>Based on annualised salary midpoints</p></article></div><article><h2>Job description priorities</h2><p>Lead with <b>'+esc(a.title)+'</b> and confirm these skills with the hiring manager.</p>'+items(a.skills)+'</article><article><h3>Coverage limits</h3>'+warnings+'</article>',
+ '<article><h2>Market summary</h2>'+esc(b.summary)+'</article>'+b.insights.map(i=>'<article>'+items([i.confidence+' confidence',i.postings+' postings'])+'<h3>'+esc(i.finding)+'</h3></article>').join(''),
+ b.evidence.map(p=>'<article><a target="_blank" rel="noopener" href="'+esc(p.url)+'">'+esc(p.title)+' ↗</a><p>'+esc([p.employer,p.location,p.date].join(' · '))+'</p><p>'+esc(p.pay?[p.pay.currencyCode,p.pay.minValue,'–',p.pay.maxValue,p.pay.interval].join(' '):'No base range')+'</p>'+items(p.skills)+'</article>').join('')||'No matching postings.',
+ '<article><h2>Clarification & review</h2>'+(n.clarifications.map(v=>'<p>'+esc(v.question)+'</p><b>'+esc(typeof v.answer==='string'?v.answer:JSON.stringify(v.answer))+'</b>').join('')||'No questions asked.')+'</article><article><h2>Search history</h2>'+n.attempts.map(t=>'<p>'+esc(t.titles.join(' / '))+' · '+t.days+' days · '+t.cumulative+' unique · '+t.selection+'</p>').join('')+esc(n.attempts[0].boards.join(', '))+'</article><article><h2>Assumptions and limitations</h2>'+warnings+n.assumptions.slice(0,3).map(x=>'<p>'+esc(x)+'</p>').join('')+'</article>'
+ ][tab]
+}
+fetch('/status').then(r=>r.json()).then(s=>{$('status').textContent=s.model?'● Model configured':s.graph?'● LangGraph · Rules mode':'● Offline replay';$('source').options[1].disabled=!s.graph;updateNote();$('intake').requestSubmit()})
+</script></html>

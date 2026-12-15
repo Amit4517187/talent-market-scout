@@ -8,15 +8,15 @@ The sampled boards returned 11 matching postings for Product Manager in San Fran
 
 - **Low · n=11** — 8 of 11 listings appeared in the last 30 days. OpenAI (11)
 
-- **Low · n=11** — 11 of 11 list base pay (100.0%). Only 11 have comparable USD ranges.
+- **Low · n=11** — 11 of 11 list base pay (100.0%). Comparable USD ranges: 11.
 
 - **Low · n=11** — Median annual base midpoint is USD 396,000. Middle 50%: 396,000–423,000.
 
-- **Low · n=5** — Security appears in 5 of 11 postings.
+- **Low · n=5** — Security — mentioned in 5 of 11 postings.
 
-- **Low · n=4** — Product strategy appears in 4 of 11 postings.
+- **Low · n=4** — Product strategy — mentioned in 4 of 11 postings.
 
-- **Low · n=4** — APIs appears in 4 of 11 postings.
+- **Low · n=4** — APIs — mentioned in 4 of 11 postings.
 
 ## Recommendations
 

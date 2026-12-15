@@ -7,7 +7,7 @@
       "postings": 16
     },
     {
-      "finding": "16 of 16 list base pay (100.0%). Only 16 have comparable USD ranges.",
+      "finding": "16 of 16 list base pay (100.0%). Comparable USD ranges: 16.",
       "confidence": "Medium",
       "postings": 16
     },
@@ -17,17 +17,17 @@
       "postings": 16
     },
     {
-      "finding": "APIs appears in 11 of 16 postings.",
+      "finding": "APIs — mentioned in 11 of 16 postings.",
       "confidence": "Medium",
       "postings": 11
     },
     {
-      "finding": "Product design appears in 9 of 16 postings.",
+      "finding": "Product design — mentioned in 9 of 16 postings.",
       "confidence": "Medium",
       "postings": 9
     },
     {
-      "finding": "Communication appears in 9 of 16 postings.",
+      "finding": "Communication — mentioned in 9 of 16 postings.",
       "confidence": "Medium",
       "postings": 9
     }

@@ -7,7 +7,7 @@
       "postings": 11
     },
     {
-      "finding": "11 of 11 list base pay (100.0%). Only 11 have comparable USD ranges.",
+      "finding": "11 of 11 list base pay (100.0%). Comparable USD ranges: 11.",
       "confidence": "Low",
       "postings": 11
     },
@@ -17,17 +17,17 @@
       "postings": 11
     },
     {
-      "finding": "Security appears in 5 of 11 postings.",
+      "finding": "Security — mentioned in 5 of 11 postings.",
       "confidence": "Low",
       "postings": 5
     },
     {
-      "finding": "Product strategy appears in 4 of 11 postings.",
+      "finding": "Product strategy — mentioned in 4 of 11 postings.",
       "confidence": "Low",
       "postings": 4
     },
     {
-      "finding": "APIs appears in 4 of 11 postings.",
+      "finding": "APIs — mentioned in 4 of 11 postings.",
       "confidence": "Low",
       "postings": 4
     }

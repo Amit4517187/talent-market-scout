@@ -8,15 +8,15 @@ The sampled boards returned 16 matching postings for Software Engineer in New Yo
 
 - **Medium · n=16** — 5 of 16 listings appeared in the last 30 days. Ramp (12), OpenAI (4)
 
-- **Medium · n=16** — 16 of 16 list base pay (100.0%). Only 16 have comparable USD ranges.
+- **Medium · n=16** — 16 of 16 list base pay (100.0%). Comparable USD ranges: 16.
 
 - **Medium · n=16** — Median annual base midpoint is USD 257,250. Middle 50%: 242,000–344,625.
 
-- **Medium · n=11** — APIs appears in 11 of 16 postings.
+- **Medium · n=11** — APIs — mentioned in 11 of 16 postings.
 
-- **Medium · n=9** — Product design appears in 9 of 16 postings.
+- **Medium · n=9** — Product design — mentioned in 9 of 16 postings.
 
-- **Medium · n=9** — Communication appears in 9 of 16 postings.
+- **Medium · n=9** — Communication — mentioned in 9 of 16 postings.
 
 ## Recommendations
 
