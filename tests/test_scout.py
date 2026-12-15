@@ -111,3 +111,30 @@ class ScoutTests(unittest.TestCase):
             config = {"configurable": {"thread_id": "test-tool"}}
             b = build().invoke(state, config)["brief"]
             self.assertEqual(len(b["evidence"]), 16)
+
+    def test_model_tool_decisions_and_fallback(self):
+        from nodes import intake, plan_search, fetch
+        from unittest.mock import MagicMock
+        state = intake(Request(role='Software Engineer', location='New York City'), None)
+        state.update(plan_search(state, None))
+        fake = MagicMock()
+        call = {'name': 'fetch_postings', 'args': {'titles': ['Software Engineer'], 'days': 35}}
+        fake.bind_tools.return_value.invoke.return_value.tool_calls = [call]
+        with patch('nodes.job_tool') as create:
+            tool = create.return_value
+            tool.name = 'fetch_postings'
+            tool.invoke.return_value = dict(boards=['mock'], warnings=[], posts=[])
+            state.update(fetch(state, fake))
+            tool.invoke.assert_called_once_with(call['args'])
+            self.assertEqual(state['attempts'][0]['selection'], 'model')
+            call['args']['days'] = 10000
+            state.update(fetch(state, fake))
+            self.assertEqual(state['attempts'][1]['selection'], 'rules')
+            self.assertEqual(state['attempts'][1]['days'], 90)
+            self.assertTrue(any('Tool selection' in w for w in state['warnings']))
+
+    def test_cannot_mix_salary_currencies(self):
+        b = start(Request(role='Software Engineer', location='New York City', currency='EUR'), True)['brief']
+        self.assertEqual(b['metrics']['disclosed'], 16)
+        self.assertEqual(b['metrics']['comparable'], 0)
+        self.assertIsNone(b['metrics']['annual_median'])
