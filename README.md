@@ -37,14 +37,16 @@ flowchart LR
   Plan -->|optional| Review --> Fetch
   Plan --> Fetch
   Fetch -->|below target and attempts under three| Fetch
-  Fetch -->|enough or exhausted| Analyse --> Brief
+  Fetch -->|enough or exhausted| Analyse
+  Analyse -->|Send per 20 ads| Extract --> Merge --> Brief
+  Analyse -->|empty| Merge
 ~~~
 
 - **agent.py** defines the graph, memory checkpointer, interrupt nodes and conditional routes. **app.py** serves the UI. POST /start accepts a Request object. POST /resume/{thread} accepts answers keyed by role or location, or plan edits. A completed response includes brief and markdown.
 - **models.py** defines Pydantic contracts and the graph state. Original and request keep before/after values. Today and replay fix the data context. Questions, qa and rounds track clarification. Plan, attempts and posts hold approved constraints, search history and unique rows. Warnings capture degraded paths. Brief and stopped are alternative terminal outcomes.
 - **nodes.py** plans and validates model choices. Initial defaults are 45 days and 15 unique matches. Expansions allow variants and up to 90 and 180 days. A target is a minimum, so all matching rows are analysed. In live model mode the lookback can be shorter within these caps.
 - **market.py** queries the [Ashby Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api). Set BOARDS to up to twelve comma-separated public board slugs. Responses are cached in ten-minute buckets. Network errors and 5xx get one retry. Throttled boards enter cooldown. IDs and canonical URLs deduplicate repeated searches.
-- **analysis.py** processes 20 ads at a time, retries structured extraction once and validates skill phrases against ad text. It calculates metrics deterministically. **render.py** renders the validated brief.
+- **analysis.py** splits postings into groups of 20. LangGraph Send distributes them across up to four concurrent workers. An additive state reducer collects chunks and the merge node restores original offset order before computing totals. Each worker retries structured extraction once and validates skill phrases against ad text. It calculates metrics deterministically. **render.py** renders the validated brief.
 
 ## How to read results
 
@@ -58,4 +60,24 @@ Hard to fill requires at least 30 recent ads and three sampled employers. Favour
 
 ## Limits and privacy
 
-Primary location, lexical title matching, short model excerpts and a small employer panel can miss jobs or include adjacent roles. The model sees the request and excerpts of public postings when enabled. Use public hiring parameters only. Sessions live in process memory. Restarting loses outstanding pauses. This is a local demo without authentication, persistent preferences, abandoned-session expiry or cost controls. Add those before public deployment.
+Primary location, lexical title matching, short model excerpts and a small employer panel can miss jobs or include adjacent roles. The model sees the request and excerpts of public postings when enabled. Use public hiring parameters only. Sessions live in process memory. Restarting loses outstanding pauses. This is a local demo without authentication, abandoned-session expiry or cost controls. Add those before public deployment.
+
+
+## Saved preferences and deployment
+
+Use **Remember currency on this browser** to save the currency. The browser receives an opaque HTTP-only profile cookie. A shared LangGraph InMemoryStore uses a separate namespace for each profile. SQLite backs the preference across process restarts. Reduced replay uses SQLite directly. Uncheck the option to delete the record. The cookie is a convenience for this single-user demo. It does not authenticate a user. Request content and graph checkpoints do not go into the preferences database.
+
+For a container, run these commands from the project root. The environment file stays outside the image.
+
+~~~bash
+docker build -t talent-scout .
+docker run --rm --env-file .env -p 127.0.0.1:3000:3000 talent-scout
+~~~
+
+An ephemeral container loses saved preferences when removed. Use an authenticated host before exposing a paid model endpoint to other people.
+
+## Integration verification
+
+The CI workflow requires the installed graph to compile, runs the tests and regenerates both examples. The tests include 215 ads, out-of-order merges, two consecutive pauses, malformed model results, source failures and currency isolation. The two graph-specific tests use mocked sources and never request a paid model.
+
+With network access and a configured key, run `python verify_live.py` for an opt-in paid check. It performs both pauses, runs a live New York search and writes the result to the ignored runs/live-check folder. It exits unsuccessfully on missing evidence, source warnings or rules fallback. The check sends job excerpts and the sample hiring request to the model provider.

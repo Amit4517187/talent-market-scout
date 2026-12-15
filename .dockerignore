@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!*.py
+!snapshot.json.gz
+!static/
+!static/index.html
