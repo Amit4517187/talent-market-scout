@@ -57,6 +57,7 @@ class Brief(BaseModel):
     evidence:list[dict]
 
 class State(TypedDict,total=False):
+    replay:bool
     request:dict
     original:dict
     today:str

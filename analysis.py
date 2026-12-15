@@ -34,7 +34,7 @@ def extract(batch,llm,warnings):
         skills={}
         for t in terms:
             key=norm(t)
-            if 1<len(key)<=45 and contains(body,key):
+            if 1<len(key)<=45 and f' {key} ' in f' {body} ':
                 if key=='go' and not re.search(r'\bGo\b(?![- ]to)',p['text']):continue
                 value=ALIASES.get(key,t.strip())
                 skills[value.casefold()]=value

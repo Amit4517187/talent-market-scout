@@ -4,7 +4,8 @@ from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import httpx
-from langchain_core.tools import tool
+import gzip,json
+from pathlib import Path
 from models import Posting,Request,Plan
 
 def norm(s):
@@ -50,17 +51,17 @@ def match(x,name,req,titles,days,today):
     if not 0<=(date.fromisoformat(today)-date.fromisoformat(stamp)).days<days:return
     pay=next((p for p in (x.get('compensation') or {}).get('summaryComponents',[]) if p['compensationType']=='Salary'),None)
     if not x['jobUrl'].startswith('https://'):return
-    return Posting(id=x['id'],employer={'openai':'OpenAI','ramp':'Ramp','elevenlabs':'ElevenLabs'}.get(name,name),title=x['title'].strip(),date=stamp,location=loc,url=x['jobUrl'],pay=pay,annual=salary(pay,req.currency),text=(x.get('descriptionPlain') or '')[:16000]).model_dump()
+    return Posting(id=x['id'],employer={'openai':'OpenAI','ramp':'Ramp','elevenlabs':'ElevenLabs'}.get(name,name),title=x['title'].strip(),date=stamp,location=loc,url=x['jobUrl'],pay=pay,annual=salary(pay,req.currency),text=clean_text(x.get('descriptionPlain'))).model_dump()
 
-def job_tool(req:Request,plan:Plan,today:str):
+def job_tool(req:Request,plan:Plan,today:str,replay=False):
     names=list(dict.fromkeys(n.strip() for n in os.getenv('BOARDS','openai,ramp,elevenlabs').split(',') if re.fullmatch('[a-zA-Z0-9_-]+',n.strip())))[:12]
-    @tool
+    if replay:names=list(snapshot())
     def search_jobs(titles:list[str],days:int)->dict:
         """Fetch Ashby postings for the fixed location. Supply authorized title phrases and lookback days."""
         if not titles or any(t not in plan.titles for t in titles) or not 1<=days<=plan.days:raise ValueError('Outside plan')
         def read(name):
             posts=[]; skipped=0
-            try:jobs=board(name,int(time.time()//600))
+            try:jobs=snapshot()[name] if replay else board(name,int(time.time()//600))
             except httpx.HTTPStatusError as e:return [],[f'{name}: HTTP {e.response.status_code}']
             except (httpx.HTTPError,ValueError,TypeError,KeyError) as e:return [],[f'{name}: {type(e).__name__}']
             for x in jobs:
@@ -74,4 +75,15 @@ def job_tool(req:Request,plan:Plan,today:str):
             for rows,errors in pool.map(read,names):
                 posts.extend(rows);warnings.extend(errors)
         return dict(posts=posts,warnings=warnings,boards=names)
-    return search_jobs
+    if replay:return search_jobs
+    from langchain_core.tools import tool
+    return tool(search_jobs)
+
+@lru_cache(maxsize=1)
+def snapshot():
+    with gzip.open(Path(__file__).with_name('snapshot.json.gz'),'rt') as f:
+        return json.load(f)
+
+def clean_text(text):
+    """Trim common legal footers and benefits to reduce false skill matches."""
+    return re.split(r'(?im)^\s*(?:ABOUT OPENAI|BENEFITS(?: AND PERKS)?|WE ARE AN EQUAL OPPORTUNITY|EQUAL OPPORTUNITY STATEMENT|COMPENSATION AND BENEFITS)\b',text or '',maxsplit=1)[0][:16000]
