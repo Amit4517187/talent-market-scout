@@ -1,0 +1,76 @@
+{
+  "original_request": {
+    "role": "Engineer",
+    "location": "Texas",
+    "seniority": "",
+    "mode": "Any",
+    "currency": "USD",
+    "approve": true
+  },
+  "mode": "jobs-only",
+  "model": null,
+  "pauses": [
+    {
+      "prompt": {
+        "kind": "clarify",
+        "questions": {
+          "role": "Which specific role or discipline, such as software engineer or civil engineer?",
+          "location": "Which city or country? For a whole state, enter e.g. \u201call Texas\u201d."
+        }
+      },
+      "answer": {
+        "role": "Software Engineer",
+        "location": "New York City"
+      }
+    },
+    {
+      "prompt": {
+        "kind": "approve",
+        "plan": {
+          "titles": [
+            "Software Engineer",
+            "Software Developer",
+            "Software Development Engineer"
+          ],
+          "location": "New York City",
+          "days": 45,
+          "target": 15
+        }
+      },
+      "answer": {
+        "titles": [
+          "Software Engineer"
+        ],
+        "target": 5,
+        "days": 90
+      }
+    }
+  ],
+  "plan": {
+    "titles": [
+      "Software Engineer"
+    ],
+    "location": "New York City",
+    "days": 90,
+    "target": 5
+  },
+  "attempts": [
+    {
+      "titles": [
+        "Software Engineer"
+      ],
+      "days": 90,
+      "selection": "rules",
+      "boards": [
+        "openai",
+        "ramp",
+        "elevenlabs"
+      ],
+      "matched": 16,
+      "cumulative": 16,
+      "target": 5
+    }
+  ],
+  "execution_date": "2026-12-15",
+  "posting_count": 16
+}

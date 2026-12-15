@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scout · Talent market research</title>
+<link rel="icon" href="data:,"><title>Scout · Talent market research</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#192338;font:14px/1.55 system-ui,sans-serif}header,main,.flex,.tabs,.split{display:flex;align-items:center;gap:14px}header{height:72px;padding:0 5%;background:white;border-bottom:1px solid #e4e7ee}strong.logo{font-size:23px;letter-spacing:-1px}header span{padding-left:14px;border-left:1px solid #ddd}header small{margin-left:auto}main{align-items:flex-start;margin:36px auto;width:91%;max-width:1320px;gap:32px}aside{width:303px;flex:none}section{flex:1;min-width:0}article,aside,.metrics{background:white;padding:23px;border:1px solid #e1e5ec;border-radius:15px;box-shadow:0 2px 3px #21366004}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,2.5vw,37px);line-height:1.22;letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.6px}h3{font-size:15px;letter-spacing:-.25px}p,small,header span,summary{color:#56637a}small{font-size:12px}label{display:block;font-size:13px;font-weight:550;margin:15px 0 6px}button,select,input{font:inherit;color:inherit;border:1px solid #d9dee7;background:white;border-radius:8px;padding:10px;width:100%;min-width:0}button,summary,select{cursor:pointer}button{font-weight:600;width:auto;font-size:13px;padding:9px 14px}button:hover{background:#eff1fa}button:disabled{opacity:.5}input[type=checkbox]{width:auto;accent-color:#5144ce}.primary{background:#5748d7;color:white;width:100%;border:0;padding:13px;margin:14px 0}.primary:hover{background:#4535bb}summary{margin-top:14px;font-size:13px}.eyebrow{color:#5c4cce;text-transform:uppercase;font-weight:700;letter-spacing:1.7px;font-size:11px;margin-bottom:12px}.flex{justify-content:space-between;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;margin:22px 0}.metrics div{padding:0 22px}.metrics div+div{border-left:1px solid #e7e9ef}.number{display:block;letter-spacing:-1px;font-size:27px;margin:4px 0}.tabs{border-bottom:1px solid #dce1ec;margin:16px 0 20px;gap:24px}.tabs button{padding:10px 0;border:0;background:none;color:#677288;border-radius:0;border-bottom:2px solid transparent}.tabs .active{border-color:#5946d3;color:#5946d3}.split{align-items:stretch;gap:16px}.split article{flex:1}article{margin-bottom:15px;overflow-wrap:anywhere}.track{height:7px;border-radius:10px;background:#f0effa;margin:6px 0 16px}.track div{height:100%;background:#7664e8;border-radius:10px}.pill{display:inline-block;border-radius:6px;font-size:12px;font-weight:600;background:#eeeafd;color:#5945ca;padding:3px 8px;margin:0 4px 6px 0}.outlook{background:#203455;color:white}.outlook p,.outlook small{color:#d3deed}.outlook h2{font-size:26px}a{color:#5043bc}hr{border:0;border-top:1px solid #e5e9ee;margin:18px 0}#error{color:#ad3728}.example{color:#5748d7;border:0;background:none;padding:4px 0;text-align:left}#pause{border-color:#b5acf2}#status{color:#41675c}details>p{margin-top:10px}button:focus-visible,input:focus,select:focus{outline:2px solid #8371fd}
 @media(max-width:880px){main,.split{display:block}aside{width:100%;margin-bottom:24px}header span{display:none}.metrics div{padding:0 9px}.number{font-size:18px}.tabs{gap:15px}.metrics small{font-size:11px}main{margin-top:16px}}
@@ -13,7 +13,7 @@
 <label><input type="checkbox" id="remember"> Remember currency on this browser</label>
 <small id="saved" role="status"></small>
 <details><summary>More options</summary><label for="level">Seniority in title</label><input id="level" maxlength="40" placeholder="e.g. Senior"><label><input type="checkbox" id="review"> Review plan before searching</label></details>
-<label for="source">Data source</label><select id="source"><option value="yes">Snapshot · 15 Dec 2026</option><option value="no">Live · Ashby boards</option></select>
+<label for="source">Data source</label><select id="source"><option value="yes">Snapshot · 15 Dec 2026</option><option value="no">Live · configured jobs APIs</option></select>
 <button class="primary" id="run">Generate brief　→</button></form><p role="alert" id="error"></p>
 <small id="note"></small><hr><h3>Try a request</h3>
 <button class="example" onclick="example('Product Manager','San Francisco')">Product Manager · San Francisco</button><br>
@@ -23,18 +23,24 @@
 const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let data,tab=0;
 function example(t,l){$('role').value=t;$('place').value=l;$('level').value='';$('mode').value='Any';$('role').focus()}
-function updateNote(){$('note').textContent=$('source').value=='yes'?'Replay captured listings from OpenAI, Ramp and ElevenLabs. Uses dictionary skills.':'Search configured boards. Coverage is limited to primary locations.'}
+function updateNote(){$('note').textContent=$('source').value=='yes'?'Replay captured listings from OpenAI, Ramp and ElevenLabs. Uses dictionary skills.':'Search configured jobs APIs with the model. Coverage varies by source.'}
 $('source').onchange=updateNote;
+let busy=false;
 async function send(path,body){
- $('run').disabled=true;$('error').textContent='';let old=$('view').innerHTML;
+ if(busy)return;
+ busy=true;$('run').disabled=true;$('error').textContent='';let old=$('view').innerHTML;
+ if(path.startsWith('/start')){data=null;old='';}
  $('view').innerHTML='<article>Reviewing request and checking available evidence…</article>';
  try{
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(!r.ok)throw Error(r.status===422?'Check your inputs and try again.':'Search interrupted. Please start again or use the snapshot.');
+ if(!r.ok){
+  const error=await r.json().catch(()=>({}));
+  throw Error(typeof error.detail==='string'?error.detail:r.status===422?'Check your inputs and try again.':'Search interrupted. Please start again or use the snapshot.');
+ }
  data=await r.json();tab=0;
  if(data.brief)render();else if(data.stopped)$('view').innerHTML='<article>'+esc(data.stopped)+'</article>';else pause();
  }catch(e){$('error').textContent=e.message;$('view').innerHTML=old;if(data?.kind)pause()}
- finally{$('run').disabled=false}
+ finally{busy=false;$('run').disabled=false}
 }
 $('intake').onsubmit=e=>{e.preventDefault();send('/start?replay='+($('source').value==='yes'),{role:$('role').value,location:$('place').value,currency:$('currency').value,seniority:$('level').value,mode:$('mode').value,approve:$('review').checked})};
 function pause(){
@@ -72,5 +78,5 @@ $('remember').onchange=savePreference;
 $('currency').onchange=()=>{if($('remember').checked)savePreference()};
 Promise.all([fetch('/status').then(r=>r.json()),fetch('/preferences').then(r=>r.json()).catch(()=>({}))]).then(([s,pref])=>{
  if(pref.currency){$('currency').value=pref.currency;$('remember').checked=true}
- $('status').textContent=s.model?'● Model configured':s.graph?'● LangGraph · Rules mode':'● Offline replay';$('source').options[1].disabled=!s.graph;updateNote();$('intake').requestSubmit()})
+ $('status').textContent=s.model?'● Model configured':s.graph?'● LangGraph replay':'● Offline replay';$('source').options[1].disabled=!s.model;updateNote();$('intake').requestSubmit()})
 </script></html>

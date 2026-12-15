@@ -1,10 +1,17 @@
 """Run locally with uvicorn app:app. Each thread has an unguessable resume token."""
+from collections import deque
 from pathlib import Path
+import os
+from secrets import compare_digest
+from threading import BoundedSemaphore, Lock
+from time import monotonic
 from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Cookie, Response
 from preferences import preferences
 from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi import Depends
 from pydantic import ValidationError
 from models import Request, Plan
 from nodes import intake, assess, clarify, approve, plan_search, fetch
@@ -18,8 +25,40 @@ except ModuleNotFoundError as error:
     print('Replay only. Missing dependency:', error.name)
     model = None
     build = None
-app = FastAPI()
+def demo_access(credentials: HTTPBasicCredentials | None = Depends(HTTPBasic(auto_error=False))):
+    password = os.getenv('SCOUT_DEMO_PASSWORD')
+    if password and (credentials is None or not compare_digest(
+        credentials.password.encode(), password.encode()
+    )):
+        raise HTTPException(401, 'Enter the demo password.', headers={'WWW-Authenticate': 'Basic'})
+
+
+app = FastAPI(dependencies=[Depends(demo_access)])
 pending = {}
+pending_lock = Lock()
+PAUSE_TTL = 900
+MAX_PAUSED = 64
+live_starts = deque()
+live_slots = BoundedSemaphore(2)
+
+
+def reserve_live_start():
+    with pending_lock:
+        now = monotonic()
+        while live_starts and live_starts[0] <= now - 3600:
+            live_starts.popleft()
+        if len(live_starts) >= int(os.getenv('SCOUT_LIVE_RUNS_PER_HOUR', '12')):
+            raise HTTPException(429, 'Live search budget reached. Use replay or try again later.')
+        live_starts.append(now)
+
+
+def advance_live(token, run, answer=None):
+    try:
+        return advance(token, run, answer, live=True)
+    finally:
+        live_slots.release()
+
+
 ROOT = Path(__file__).parent
 
 
@@ -56,10 +95,13 @@ def graph_steps(state, llm, token):
     yield ({'brief': result['brief']} if 'brief' in result else {'stopped': result['stopped']})
 
 
-def advance(token, run, answer=None):
+def advance(token, run, answer=None, live=False):
     value = run.send(answer)
     if 'kind' in value:
-        pending[token] = (run, value)
+        with pending_lock:
+            if len(pending) >= MAX_PAUSED:
+                raise HTTPException(429, 'Too many paused searches. Try again later.')
+            pending[token] = (run, value, monotonic() + PAUSE_TTL, live)
         value = {**value, 'thread': token}
     elif 'brief' in value:
         value['markdown'] = markdown(value['brief'])
@@ -93,25 +135,53 @@ def set_preferences(body: Preference, response: Response, scout_profile: str | N
     return {"currency": body.currency}
 
 
+def expire_pauses():
+    now = monotonic()
+    for token, (_, _, deadline, _) in list(pending.items()):
+        if deadline <= now:
+            del pending[token]
+
+
 @app.post('/start')
-def start(request: Request, replay: bool=False):
+def start(request: Request, replay: bool = False):
+    with pending_lock:
+        expire_pauses()
     if not build and (not replay):
         raise HTTPException(503, 'Install graph dependencies or use replay.')
+    if not replay and model is None:
+        raise HTTPException(503, 'Configure OPENAI_API_KEY or select snapshot replay.')
     token = uuid4().hex
     llm = None if replay else model
     state = intake(request, llm, replay)
-    return advance(token, graph_steps(state, llm, token) if build else replay_steps(state))
+    run = graph_steps(state, llm, token) if build else replay_steps(state)
+    if replay:
+        return advance(token, run)
+    if not live_slots.acquire(blocking=False):
+        raise HTTPException(429, 'Live search is busy. Try again shortly.')
+    try:
+        reserve_live_start()
+    except Exception:
+        live_slots.release()
+        raise
+    return advance_live(token, run)
 
 @app.post('/resume/{token}')
 def resume(token: str, answer: dict):
-    if token not in pending:
-        raise HTTPException(404, 'This session ended. Start a new search.')
-    run, pause = pending[token]
-    if pause['kind'] == 'approve':
-        try:
-            Plan.model_validate({**pause['plan'], **answer})
-        except ValidationError:
-            raise HTTPException(422, 'Check the title list, days and target.')
-    if not pending.pop(token, None):
-        raise HTTPException(409, 'Already resumed.')
-    return advance(token, run, answer)
+    with pending_lock:
+        expire_pauses()
+        if token not in pending:
+            raise HTTPException(404, 'This session ended. Start a new search.')
+        run, pause, _, live = pending[token]
+        if pause['kind'] == 'approve':
+            editable = {k: answer[k] for k in ('titles', 'target', 'days') if k in answer}
+            try:
+                Plan.model_validate({**pause['plan'], **editable})
+            except ValidationError:
+                raise HTTPException(422, 'Check the title list, days and target.')
+        elif any(not isinstance(answer.get(key, ''), str) or len(answer.get(key, '')) > 100
+                 for key in pause['questions']):
+            raise HTTPException(422, 'Provide text answers of up to 100 characters.')
+        if live and not live_slots.acquire(blocking=False):
+            raise HTTPException(429, 'Live search is busy. Try again shortly.')
+        del pending[token]
+    return advance_live(token, run, answer) if live else advance(token, run, answer)

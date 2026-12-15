@@ -1,0 +1,481 @@
+{
+  "summary": "Software Engineer in New York City — 16 matching listings across 2 hiring organisations in the sample. Published in the past 30 days: 5. Usable USD ranges: 16.",
+  "insights": [
+    {
+      "finding": "5 of 16 listings appeared in the last 30 days. Ramp (12), OpenAI (4)",
+      "confidence": "Medium",
+      "postings": 16
+    },
+    {
+      "finding": "16 of 16 list base pay (100.0%). Comparable USD ranges: 16.",
+      "confidence": "Medium",
+      "postings": 16
+    },
+    {
+      "finding": "Median annual base midpoint is USD 257,250. Middle 50%: 242,000–344,625.",
+      "confidence": "Medium",
+      "postings": 16
+    },
+    {
+      "finding": "APIs — mentioned in 11 of 16 postings.",
+      "confidence": "Medium",
+      "postings": 11
+    },
+    {
+      "finding": "Product design — mentioned in 9 of 16 postings.",
+      "confidence": "Medium",
+      "postings": 9
+    },
+    {
+      "finding": "Communication — mentioned in 9 of 16 postings.",
+      "confidence": "Medium",
+      "postings": 9
+    }
+  ],
+  "recommendations": {
+    "title": "Software Engineer",
+    "salary_band": "USD 242,000–344,625 per year",
+    "skills": [
+      "APIs",
+      "Product design",
+      "Communication",
+      "React",
+      "Distributed systems"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "5 recent ads across a sample of 2 employers. Differentiate the offer."
+  },
+  "run_notes": {
+    "as_of": "2026-12-15",
+    "original": {
+      "role": "Engineer",
+      "location": "Texas",
+      "seniority": "",
+      "mode": "Any",
+      "currency": "USD",
+      "approve": true
+    },
+    "request": {
+      "role": "Software Engineer",
+      "location": "New York City",
+      "seniority": "",
+      "mode": "Any",
+      "currency": "USD",
+      "approve": true
+    },
+    "clarifications": [
+      {
+        "question": "Which specific role or discipline, such as software engineer or civil engineer?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Which city or country? For a whole state, enter e.g. “all Texas”.",
+        "answer": "New York City"
+      },
+      {
+        "question": "Approve or edit search plan?",
+        "answer": {
+          "titles": [
+            "Software Engineer"
+          ],
+          "location": "New York City",
+          "days": 90,
+          "target": 5
+        }
+      }
+    ],
+    "analysed": 16,
+    "attempts": [
+      {
+        "titles": [
+          "Software Engineer"
+        ],
+        "days": 90,
+        "selection": "rules",
+        "boards": [
+          "openai",
+          "ramp",
+          "elevenlabs"
+        ],
+        "matched": 16,
+        "cumulative": 16,
+        "target": 5
+      }
+    ],
+    "assumptions": [
+      "Ashby listed jobs, primary location only. Counts describe selected boards, not the whole market or talent supply.",
+      "Annual base midpoints only. Hourly × 2,080, weekly × 52, monthly × 12. No FX. Employer summary ranges may span pay zones.",
+      "Skills are explicit mentions, not necessarily requirements."
+    ],
+    "warnings": [
+      "No model configured. Rule-based planning and dictionary extraction."
+    ]
+  },
+  "metrics": {
+    "total": 16,
+    "last_30_days": 5,
+    "employers": {
+      "Ramp": 12,
+      "OpenAI": 4
+    },
+    "skills": {
+      "APIs": 11,
+      "Product design": 9,
+      "Communication": 9,
+      "React": 3,
+      "Distributed systems": 3,
+      "Security": 3,
+      "TypeScript": 2,
+      "JavaScript": 2,
+      "Machine learning": 1,
+      "Collaboration": 1
+    },
+    "disclosed": 16,
+    "disclosure_pct": 100.0,
+    "comparable": 16,
+    "currency": "USD",
+    "annual_median": 257250.0,
+    "p25": 242000.0,
+    "p75": 344625.0
+  },
+  "evidence": [
+    {
+      "id": "dbe79b89-e593-44b3-8aec-c667f7134445",
+      "title": "Software Engineer, Full Stack — Dots",
+      "employer": "OpenAI",
+      "location": "New York City",
+      "date": "2026-10-16",
+      "url": "https://jobs.ashbyhq.com/openai/dbe79b89-e593-44b3-8aec-c667f7134445",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 347000,
+        "maxValue": 385000
+      },
+      "annual": 366000.0,
+      "skills": [
+        "APIs",
+        "Machine learning"
+      ]
+    },
+    {
+      "id": "3b34eb10-25b0-4a97-bd6d-05fc90ad4981",
+      "title": "Frontend Software Engineer, Dots",
+      "employer": "OpenAI",
+      "location": "New York City",
+      "date": "2026-12-02",
+      "url": "https://jobs.ashbyhq.com/openai/3b34eb10-25b0-4a97-bd6d-05fc90ad4981",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 347000,
+        "maxValue": 385000
+      },
+      "annual": 366000.0,
+      "skills": [
+        "APIs",
+        "Product design",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "341a5ad4-9134-4bad-88e1-2ce0f70bf519",
+      "title": "Software Engineer, Backend — Dots",
+      "employer": "OpenAI",
+      "location": "New York City",
+      "date": "2026-10-19",
+      "url": "https://jobs.ashbyhq.com/openai/341a5ad4-9134-4bad-88e1-2ce0f70bf519",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 347000,
+        "maxValue": 385000
+      },
+      "annual": 366000.0,
+      "skills": [
+        "APIs",
+        "Communication",
+        "Distributed systems",
+        "Product design",
+        "Security"
+      ]
+    },
+    {
+      "id": "dd9c7c04-7181-4c65-9c6a-0e04313e3707",
+      "title": "Principal Software Engineer, Productivity",
+      "employer": "OpenAI",
+      "location": "New York City",
+      "date": "2026-10-22",
+      "url": "https://jobs.ashbyhq.com/openai/dd9c7c04-7181-4c65-9c6a-0e04313e3707",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 459000,
+        "maxValue": 536000
+      },
+      "annual": 497500.0,
+      "skills": [
+        "APIs",
+        "Product design",
+        "Security"
+      ]
+    },
+    {
+      "id": "be75224c-854c-4a55-9da5-62ca2dcc09df",
+      "title": "Software Engineer, International",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-12-10",
+      "url": "https://jobs.ashbyhq.com/ramp/be75224c-854c-4a55-9da5-62ca2dcc09df",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 204000,
+        "maxValue": 280000
+      },
+      "annual": 242000.0,
+      "skills": [
+        "APIs",
+        "Collaboration",
+        "Communication",
+        "Distributed systems"
+      ]
+    },
+    {
+      "id": "7cd46077-05fe-4cd7-816f-5528638342f1",
+      "title": "Software Engineer, Frontend, Growth",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-09-21",
+      "url": "https://jobs.ashbyhq.com/ramp/7cd46077-05fe-4cd7-816f-5528638342f1",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 200000,
+        "maxValue": 310000
+      },
+      "annual": 255000.0,
+      "skills": [
+        "A/B testing",
+        "Communication",
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "id": "3c43dea1-3cd7-45ab-96f1-4054cfa875ff",
+      "title": "Software Engineer, Tech Lead, Travel",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-09-22",
+      "url": "https://jobs.ashbyhq.com/ramp/3c43dea1-3cd7-45ab-96f1-4054cfa875ff",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 275000,
+        "maxValue": 400000
+      },
+      "annual": 337500.0,
+      "skills": [
+        "APIs",
+        "LLMs",
+        "Product design"
+      ]
+    },
+    {
+      "id": "6511d68f-b65d-4499-962f-7e2f75eabe3f",
+      "title": "Software Engineer, Frontend",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-11-04",
+      "url": "https://jobs.ashbyhq.com/ramp/6511d68f-b65d-4499-962f-7e2f75eabe3f",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 200000,
+        "maxValue": 310000
+      },
+      "annual": 255000.0,
+      "skills": [
+        "JavaScript",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "b7514711-8a29-4bd2-a97a-967be14e336f",
+      "title": "Software Engineer, Backend, AI Spend Management",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-10-20",
+      "url": "https://jobs.ashbyhq.com/ramp/b7514711-8a29-4bd2-a97a-967be14e336f",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 204000,
+        "maxValue": 280000
+      },
+      "annual": 242000.0,
+      "skills": [
+        "APIs",
+        "Communication",
+        "Product design"
+      ]
+    },
+    {
+      "id": "47a75895-24af-49b7-9858-1be0ec0e7c71",
+      "title": "Software Engineer, Backend, Accounts Receivable",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-10-20",
+      "url": "https://jobs.ashbyhq.com/ramp/47a75895-24af-49b7-9858-1be0ec0e7c71",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 204000,
+        "maxValue": 280000
+      },
+      "annual": 242000.0,
+      "skills": [
+        "APIs",
+        "Communication"
+      ]
+    },
+    {
+      "id": "c0a71032-1efb-40dc-b1e8-aa0f30cd5961",
+      "title": "Software Engineer, Backend, Accounting",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-10-21",
+      "url": "https://jobs.ashbyhq.com/ramp/c0a71032-1efb-40dc-b1e8-aa0f30cd5961",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 172000,
+        "maxValue": 280000
+      },
+      "annual": 226000.0,
+      "skills": [
+        "APIs",
+        "Communication",
+        "Product design"
+      ]
+    },
+    {
+      "id": "09360e92-fc95-4ba6-9611-dfefd60b13ce",
+      "title": "Software Engineer, Forward Deployed, Enterprise Product",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-10-22",
+      "url": "https://jobs.ashbyhq.com/ramp/09360e92-fc95-4ba6-9611-dfefd60b13ce",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 189000,
+        "maxValue": 330000
+      },
+      "annual": 259500.0,
+      "skills": [
+        "Customer success"
+      ]
+    },
+    {
+      "id": "6e717b06-6613-42ad-a1ee-f852a305fa37",
+      "title": "Software Engineer, Fullstack, Spend Controls",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-11-13",
+      "url": "https://jobs.ashbyhq.com/ramp/6e717b06-6613-42ad-a1ee-f852a305fa37",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 172000,
+        "maxValue": 240000
+      },
+      "annual": 206000.0,
+      "skills": [
+        "Communication",
+        "Product design"
+      ]
+    },
+    {
+      "id": "3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "title": "Software Engineer, Backend, AI Ventures",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-11-17",
+      "url": "https://jobs.ashbyhq.com/ramp/3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 204000,
+        "maxValue": 330000
+      },
+      "annual": 267000.0,
+      "skills": [
+        "APIs",
+        "Communication",
+        "Product design",
+        "Security"
+      ]
+    },
+    {
+      "id": "fd7189e2-dd3d-49af-a98a-7869a91f0bb1",
+      "title": "Software Engineer, Tech Lead Manager, Card Platform",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-12-14",
+      "url": "https://jobs.ashbyhq.com/ramp/fd7189e2-dd3d-49af-a98a-7869a91f0bb1",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 280000,
+        "maxValue": 385000
+      },
+      "annual": 332500.0,
+      "skills": [
+        "Distributed systems",
+        "Scalability"
+      ]
+    },
+    {
+      "id": "8fda0ec7-e19f-4407-94b8-e1d2cfabdff1",
+      "title": "Software Engineer, Backend, Billing",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ)",
+      "date": "2026-12-14",
+      "url": "https://jobs.ashbyhq.com/ramp/8fda0ec7-e19f-4407-94b8-e1d2cfabdff1",
+      "pay": {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 204000,
+        "maxValue": 280000
+      },
+      "annual": 242000.0,
+      "skills": [
+        "APIs",
+        "Communication",
+        "Product design"
+      ]
+    }
+  ]
+}

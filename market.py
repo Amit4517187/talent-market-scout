@@ -7,6 +7,7 @@ import httpx
 import gzip, json
 from pathlib import Path
 from models import Posting, Request, Plan
+import adzuna
 
 
 def norm(s):
@@ -107,7 +108,7 @@ def job_tool(req: Request, plan: Plan, today: str, replay=False):
         names = list(snapshot())
 
     def search_jobs(titles: list[str], days: int) -> dict:
-        """Fetch Ashby postings for the fixed location. Supply authorized title phrases and lookback days."""
+        """Fetch public job postings for the fixed location. Supply authorized title phrases and lookback days."""
         if not titles or any((t not in plan.titles for t in titles)) or (not 1 <= days <= plan.days):
             raise ValueError('Outside plan')
 
@@ -134,13 +135,23 @@ def job_tool(req: Request, plan: Plan, today: str, replay=False):
             for rows, errors in pool.map(read, names):
                 posts.extend(rows)
                 warnings.extend(errors)
-        return dict(posts=posts, warnings=warnings, boards=names)
+        sources = names.copy()
+        if not replay and os.getenv('JOBS_PROVIDER', 'auto').lower() != 'ashby':
+            credentials = adzuna.configured()
+            if all(credentials):
+                rows, errors = adzuna.search(req, titles, days, today, credentials)
+                posts.extend(rows)
+                warnings.extend(errors)
+                sources.append('Adzuna')
+            elif any(credentials):
+                warnings.append('Adzuna: both credentials are required.')
+        return dict(posts=posts, warnings=warnings, boards=sources)
     if replay:
         return search_jobs
     from langchain_core.tools import tool
     @tool
     def fetch_postings(titles: list[str], days: int) -> dict:
-        """Search listed Ashby jobs using approved title phrases and lookback days."""
+        """Search configured public jobs APIs using approved title phrases and lookback days."""
         return search_jobs(titles, days)
 
     return fetch_postings

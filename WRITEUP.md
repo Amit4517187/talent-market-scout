@@ -14,7 +14,7 @@ The state keeps the original and revised request, unanswered questions, answers,
 
 ## Evidence and failure modes
 
-In live mode the model selects bounded arguments for an Ashby tool. LangGraph sends groups of twenty ads to parallel skill extraction workers. A reducer collects the results and restores source order. Code rejects unsupported mentions, merges aliases and calculates statistics. On malformed extraction, a dictionary can preserve partial results. Source errors appear in run notes. The included replay uses captured listing fields and dictionary mentions so its results are reproducible without a model.
+In live mode the model selects bounded arguments for a LangChain tool for Ashby and optional Adzuna searches. LangGraph sends groups of twenty ads to parallel skill extraction workers. A reducer collects the results and restores source order. Code rejects unsupported mentions, merges aliases and calculates statistics. The model can select an evidenced finding for the summary and reorder supported skills. On malformed extraction, a dictionary can preserve partial results. Source errors appear in run notes. Adzuna returns snippets and provider salary estimates, which do not count as disclosed pay. The included replay uses captured listing fields and dictionary mentions so its results are reproducible without a model.
 
 The San Francisco product-manager example has eleven listings, all from one company. Its pay distribution is precise for that sample and weak evidence for a citywide offer. Salary tiers can span multiple regions. The New York example has two employers, with twelve of sixteen ads from Ramp. Counts can reflect one employer’s wording. A mention can describe a partner team. Advertised demand alone cannot establish talent scarcity.
 

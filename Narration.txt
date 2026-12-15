@@ -1,0 +1,18 @@
+Scout walkthrough | 2 minutes 40 seconds
+
+0:00–0:30 | Show agent.py and models.py
+“Scout takes a hiring request and prepares a market brief with source links. I used a LangGraph StateGraph so the two routing decisions are explicit. The typed state holds the original and revised request, the plan, each attempt, the postings and the final brief. Unclear requests go to a clarification node. Searches below the target get up to two expansions.”
+
+0:30–1:08 | Submit Engineer in Texas with plan review enabled
+“This request pauses before fetching jobs. I’ll specify Software Engineer and New York City. The clarification node used interrupt. The server sends a Command with my answers and the same thread ID, so the checkpointer restores this run. Now I can review the title list, date window and target. I’ll set a target of five and approve.”
+
+1:08–1:40 | Show nodes.py, then the completed run notes
+“The LangChain tool receives a set of allowed titles and a bounded lookback. It validates the model’s arguments before querying the jobs API. The first pass sticks to the main title. If it returns too few ads, the next passes can use variants and a longer lookback while keeping geography fixed. I can see which search decisions came from the model and which used a rules fallback.”
+
+1:40–2:10 | Open analysis.py, then Sources
+“Send splits postings into groups of twenty and the app runs up to four workers at once. A reducer collects the outputs. Merge restores the original order and checks that all posting IDs survived. The model extracts skills from the job text, and Python checks each skill against the excerpt and counts it once per posting. Python also calculates pay midpoints and quartiles from comparable salary ranges.”
+
+2:10–2:40 | Show brief, exports and a sparse result
+“Each finding includes a confidence label and the number of ads behind it. JSON and Markdown come from the same validated brief. This is a sample of employer activity. I’d use it to discuss the offer, and I’d check other sources before making a citywide claim or guessing at talent supply.”
+
+Before recording, run verify_live.py with a configured key and confirm model selection in both outputs. Use the dashboard’s Live mode for the recording. If sharing a snapshot demonstration, name the mode on screen and describe the archive and rules analysis accurately.

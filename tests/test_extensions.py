@@ -50,7 +50,7 @@ class Extensions(unittest.TestCase):
     @unittest.skipUnless(build, "Graph packages required")
     def test_graph_send_and_real_tool_with_scripted_model(self):
         from types import SimpleNamespace
-        from analysis import Extraction, Row
+        from analysis import Emphasis, Extraction, Row
         from nodes import Review, Variants
         from langgraph.store.memory import InMemoryStore
         from preferences import preferences
@@ -64,6 +64,8 @@ class Extensions(unittest.TestCase):
                     if schema is Variants:
                         return Variants(titles=[])
                     payload = json.loads(messages[1][1])
+                    if schema is Emphasis:
+                        return Emphasis(insight=0, skill_order=payload["skills"])
                     return Extraction(rows=[Row(index=p["index"], skills=["Python"]) for p in payload])
                 stub = SimpleNamespace(invoke=invoke)
                 stub.with_retry = lambda **kwargs: stub

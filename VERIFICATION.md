@@ -1,0 +1,36 @@
+# Verification | 15 December 2026
+
+## Automated and local checks
+
+- The locked dependencies installed, `pip check` passed and LangGraph compiled. The macOS run used Python 3.13. The Docker build installed the pinned requirements on Linux with Python 3.12.
+- 20 tests passed. Zero failures, errors or skips. All 15 original tests ran. The graph integration tests use scripted model responses and controlled jobs data.
+- Real LangGraph Send fan-out processed 201, 215, 500 and 1,000 fixture rows. A delayed worker proved overlap. Every ID reached the merged brief once, in original order. Separate tests cover model extraction failure, unsupported terms and dictionary fallback.
+- Same-thread checkpointing, independent thread state, vague replies, edited plans, bounded expansion and empty results passed. The preference tests exercised the LangGraph Store and SQLite restart and deletion.
+- Salary tests covered hourly, weekly, monthly and annual values, missing or reversed ranges, and currency exclusion. Snapshot medians and skill counts were recomputed from evidence. Both snapshots regenerated without changes.
+
+## Real jobs API
+
+Ashby returned HTTP 200. The LangGraph jobs-only checks called Ashby directly. They generated a clear brief with 11 postings after three attempts and a clarified brief with 16 postings after one approved search. Both include original requests, evidence and the search histories. [Read the reports](samples/jobs-api/README.md).
+
+A second run exercised the requested cases through LangGraph with real Ashby data and rules-based analysis.
+
+| Request | Result |
+| --- | --- |
+| Data Analyst, Bangalore | No pause, zero matches after three attempts |
+| Engineer, Texas | Role and location pause, then zero matches for Software Engineer in Austin |
+| Software Engineer, Austin | No pause, zero matches after three attempts |
+| Data Scientist, Hyderabad | No pause, zero matches after three attempts |
+| Backend Developer, London | No pause, zero matches after three attempts |
+| Product Manager, San Francisco | 11 matches after three attempts |
+| Software Engineer, New York City | 16 matches after two attempts |
+| Engineer, missing location | Role and location pause, then 16 matches for Software Engineer in New York City |
+| Pipe Organ Tuner, Bozeman | Zero matches after three attempts |
+| Cave Cartographer, Mars | Zero matches after three attempts |
+
+These zeros describe the three configured employer boards. Adzuna pagination, INR normalization and throttling were exercised with fixtures. GBP, EUR and USD normalization paths were also tested with fixtures or snapshots. Live Adzuna requests require credentials.
+
+## Remaining checks and deliverables
+
+- `python verify_live.py` stopped before contacting OpenAI because `OPENAI_API_KEY` was absent. Authentication, real model tool calls, structured model analysis and two model-backed samples remain pending. The rules-based API evidence does not establish these.
+- GitHub's hosted workflow and public repository remain pending. The configured GitHub CLI token is invalid, and public publishing needs the owner's authorization. No deployment was published.
+- The one-page note and personal recording script are ready. The supplied narrated video is a prior snapshot walkthrough.

@@ -63,7 +63,7 @@ def build(model=None):
     graph.add_node("analyse", lambda s: {})
     graph.add_node("extract_batch", lambda task: analyse_batch(task, model))
     graph.add_node("merge", merge_batches)
-    graph.add_node("write", lambda s: dict(brief=report(s)))
+    graph.add_node("write", lambda s: dict(brief=report(s, model)))
 
     graph.add_edge(START, "assess")
     graph.add_conditional_edges("assess", route_request, ["draft_plan", "clarify", "stop"])

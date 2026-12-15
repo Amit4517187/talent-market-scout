@@ -1,0 +1,70 @@
+{
+  "original_request": {
+    "role": "Product Manager",
+    "location": "San Francisco",
+    "seniority": "",
+    "mode": "Any",
+    "currency": "USD",
+    "approve": false
+  },
+  "mode": "jobs-only",
+  "model": null,
+  "pauses": [],
+  "plan": {
+    "titles": [
+      "Product Manager"
+    ],
+    "location": "San Francisco",
+    "days": 45,
+    "target": 15
+  },
+  "attempts": [
+    {
+      "titles": [
+        "Product Manager"
+      ],
+      "days": 45,
+      "selection": "rules",
+      "boards": [
+        "openai",
+        "ramp",
+        "elevenlabs"
+      ],
+      "matched": 8,
+      "cumulative": 8,
+      "target": 15
+    },
+    {
+      "titles": [
+        "Product Manager"
+      ],
+      "days": 90,
+      "selection": "rules",
+      "boards": [
+        "openai",
+        "ramp",
+        "elevenlabs"
+      ],
+      "matched": 10,
+      "cumulative": 10,
+      "target": 15
+    },
+    {
+      "titles": [
+        "Product Manager"
+      ],
+      "days": 180,
+      "selection": "rules",
+      "boards": [
+        "openai",
+        "ramp",
+        "elevenlabs"
+      ],
+      "matched": 11,
+      "cumulative": 11,
+      "target": 15
+    }
+  ],
+  "execution_date": "2026-12-15",
+  "posting_count": 11
+}
