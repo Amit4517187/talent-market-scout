@@ -7,7 +7,6 @@ __pycache__/
 runs/
 .env.*
 !.env.example
-Joveo_Talent_Agent_Assessment.pdf
 .DS_Store
 
 /Design-note.pdf
