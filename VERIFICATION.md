@@ -33,9 +33,13 @@ A second run exercised the requested cases through LangGraph with real Ashby dat
 
 These zeros describe the three configured employer boards. Adzuna pagination, INR normalization and throttling were exercised with fixtures. GBP, EUR and USD normalization paths were also tested with fixtures or snapshots. Live Adzuna requests require credentials.
 
+## Authenticated provider checks
+
+On 15 December, Adzuna supplied 94 listings in the San Francisco check and 109 in the clarified New York check. Groq authenticated and selected the jobs tool in both larger searches. Some skill batches hit Groq request and rate limits and used dictionary extraction. A separate Groq and Ashby run completed the clarification, approved search, and brief with 16 postings and zero warnings. NVIDIA returned HTTP 403 on hosted inference.
+
 ## Remaining checks and deliverables
 
-- `python verify_live.py` stopped before contacting OpenAI because `OPENAI_API_KEY` was absent. Authentication, real model tool calls, structured model analysis and two model-backed samples remain pending. The rules-based API evidence does not establish these.
-- GitHub's hosted workflow and public repository remain pending. The configured GitHub CLI token is invalid, and public publishing needs the owner's authorization. No deployment was published.
+- The smaller San Francisco verification still needs a clean Groq run without extraction or tool-selection fallback.
+- The hosted GitHub Actions result is separate from the clean local run. No deployment was published.
 - A history scan checked common credential patterns and excluded the confidential assessment, private environment files and screenshots. Git object verification passed.
-- The one-page note and personal recording script are ready. The supplied narrated video is a prior snapshot walkthrough.
+- The one-page note and recording script are ready. The final walkthrough appends a 22-second recap of the saved live checks to the narrated snapshot walkthrough.
