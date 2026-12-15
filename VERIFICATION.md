@@ -2,11 +2,15 @@
 
 ## Automated and local checks
 
-- The locked dependencies installed, `pip check` passed and LangGraph compiled. The macOS run used Python 3.13. The Docker build installed the pinned requirements on Linux with Python 3.12.
+- A clean clone installed the pinned dependencies and ran the commands in the GitHub workflow locally. The locked dependencies installed, `pip check` passed and LangGraph compiled. The macOS run used Python 3.13. The Docker build installed the pinned requirements on Linux with Python 3.12.
 - 20 tests passed. Zero failures, errors or skips. All 15 original tests ran. The graph integration tests use scripted model responses and controlled jobs data.
 - Real LangGraph Send fan-out processed 201, 215, 500 and 1,000 fixture rows. A delayed worker proved overlap. Every ID reached the merged brief once, in original order. Separate tests cover model extraction failure, unsupported terms and dictionary fallback.
 - Same-thread checkpointing, independent thread state, vague replies, edited plans, bounded expansion and empty results passed. The preference tests exercised the LangGraph Store and SQLite restart and deletion.
 - Salary tests covered hourly, weekly, monthly and annual values, missing or reversed ranges, and currency exclusion. Snapshot medians and skill counts were recomputed from evidence. Both snapshots regenerated without changes.
+
+## Browser and container
+
+Docker built and started the container on localhost. Chrome confirmed the LangGraph replay status, clarification, edited plan approval, salary and skill display, 16 HTTPS evidence links in the New York result, both downloads, a 390-pixel layout without horizontal overflow, and a fresh San Francisco result. The final browser run reported zero console or page errors. The dashboard shows request-level loading. It does not stream individual graph nodes.
 
 ## Real jobs API
 
@@ -33,4 +37,5 @@ These zeros describe the three configured employer boards. Adzuna pagination, IN
 
 - `python verify_live.py` stopped before contacting OpenAI because `OPENAI_API_KEY` was absent. Authentication, real model tool calls, structured model analysis and two model-backed samples remain pending. The rules-based API evidence does not establish these.
 - GitHub's hosted workflow and public repository remain pending. The configured GitHub CLI token is invalid, and public publishing needs the owner's authorization. No deployment was published.
+- A history scan checked common credential patterns and excluded the confidential assessment, private environment files and screenshots. Git object verification passed.
 - The one-page note and personal recording script are ready. The supplied narrated video is a prior snapshot walkthrough.
