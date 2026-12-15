@@ -25,8 +25,18 @@ def salary(pay, currency):
     if factor and all((type(x) in (int, float) for x in (lo, hi))) and (0 < lo <= hi < 1000000000000.0):
         return (lo + hi) * factor / 2
 
+# Avoid repeatedly hitting a throttled board during graph expansions.
+class RateLimited(ValueError):
+    pass
+
+
+cooldowns = {}
+
+
 @lru_cache(maxsize=24)
 def board(name, bucket):
+    if cooldowns.get(name, 0) > time.monotonic():
+        raise RateLimited()
     for n in range(2):
         try:
             r = httpx.get(
@@ -40,7 +50,11 @@ def board(name, bucket):
                 raise ValueError()
             return jobs
         except httpx.HTTPStatusError as e:
-            if e.response.status_code == 429 or e.response.status_code < 500:
+            if e.response.status_code == 429:
+                retry = e.response.headers.get("Retry-After", "60")
+                cooldowns[name] = time.monotonic() + (int(retry) if retry.isdigit() else 60)
+                raise
+            if e.response.status_code < 500:
                 raise
         except httpx.RequestError:
             if n:

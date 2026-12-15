@@ -2,7 +2,7 @@
 
 Market brief · 2026-12-15
 
-The sampled boards returned 11 matching postings for Product Manager in San Francisco across 1 employers. 8 appeared in the past 30 days, and 11 include usable USD pay.
+Product Manager in San Francisco — 11 matching listings across 1 hiring organisations in the sample. Published in the past 30 days: 8. Usable USD ranges: 11.
 
 ## Findings
 

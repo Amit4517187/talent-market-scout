@@ -2,7 +2,7 @@
 
 Market brief · 2026-12-15
 
-The sampled boards returned 16 matching postings for Software Engineer in New York City across 2 employers. 5 appeared in the past 30 days, and 16 include usable USD pay.
+Software Engineer in New York City — 16 matching listings across 2 hiring organisations in the sample. Published in the past 30 days: 5. Usable USD ranges: 16.
 
 ## Findings
 

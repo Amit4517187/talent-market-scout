@@ -128,8 +128,8 @@ def report(s):
         notes.append('Fewer than two employers. Avoid generalising to the market.')
     if m < 3:
         notes.append('Fewer than three comparable salary ranges. No band recommended.')
-    summary = f'The sampled boards returned {n} matching postings for {r.role} in {r.location} across {len(employers)} employers. '
-    summary += f'{recent} appeared in the past 30 days, and {m} include usable {r.currency} pay.' if n else 'Check source availability and expand coverage before drawing conclusions.'
+    summary = f'{r.role} in {r.location} — {n} matching listings across {len(employers)} hiring organisations in the sample. '
+    summary += f'Published in the past 30 days: {recent}. Usable {r.currency} ranges: {m}.' if n else 'Check source availability and expand coverage before drawing conclusions.'
     return Brief(
         summary=summary,
         insights=insights,

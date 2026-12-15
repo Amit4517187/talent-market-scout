@@ -56,13 +56,48 @@ class Outlook(BaseModel):
     reason: str
 
 
+class Metrics(BaseModel):
+    total: int
+    last_30_days: int
+    employers: dict[str, int]
+    skills: dict[str, int]
+    disclosed: int
+    disclosure_pct: float | None
+    comparable: int
+    currency: str
+    annual_median: float | None
+    p25: float | None
+    p75: float | None
+
+
+class Attempt(BaseModel):
+    titles: list[str]
+    days: int
+    selection: Literal['model', 'rules']
+    boards: list[str]
+    matched: int
+    cumulative: int
+    target: int
+
+
+class RunNotes(BaseModel):
+    as_of: str
+    original: Request
+    request: Request
+    clarifications: list[dict]
+    analysed: int
+    attempts: list[Attempt]
+    assumptions: list[str]
+    warnings: list[str]
+
+
 class Brief(BaseModel):
     summary: str
     insights: list[Insight]
     recommendations: Advice
     hiring_outlook: Outlook
-    run_notes: dict
-    metrics: dict
+    run_notes: RunNotes
+    metrics: Metrics
     evidence: list[dict]
 
 
